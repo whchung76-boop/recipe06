@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Compressor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>DocuShrink</h1>
+            <p>스마트 문서 압축기</p>
+        </header>
+
+        <!-- Main Upload Area -->
+        <main class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <h2>Upload or Drop your file!</h2>
+                    <p class="subtitle">여기로 파일을 드래그하거나 버튼을 클릭하세요.</p>
+                    
+                    <div class="supported-formats">
+                        <div class="format-badge"><i class="fa-solid fa-file-pdf"></i> PDF</div>
+                        <div class="format-badge"><i class="fa-solid fa-file-powerpoint"></i> PPT</div>
+                        <div class="format-badge"><i class="fa-solid fa-file-word"></i> DOC</div>
+                        <div class="format-badge"><i class="fa-solid fa-file-lines"></i> HWP</div>
+                    </div>
+
+                    <input type="file" id="fileInput" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.hwp" class="file-input">
+                    <button class="btn btn-primary" id="browseBtn">파일 선택</button>
+                </div>
+            </div>
+
+            <!-- Upload List -->
+            <div class="file-list-container" id="fileListContainer">
+                <h3>작업 목록</h3>
+                <ul class="file-list" id="fileList">
+                    <!-- File items will be added here dynamically -->
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- Template for file item -->
+    <template id="fileItemTemplate">
+        <li class="file-item">
+            <div class="file-info-container">
+                <div class="file-icon"><i class="fa-solid fa-file"></i></div>
+                <div class="file-details">
+                    <div class="file-name-row">
+                        <span class="file-name">filename.pdf</span>
+                        <span class="file-status">대기 중...</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="btn btn-download disabled" disabled>
+                        <i class="fa-solid fa-download"></i> 다운로드
+                    </button>
+                </div>
+            </div>
+        </li>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
